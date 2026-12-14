@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explora Perú | Tu próximo viaje</title>
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script defer src="assets/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="header">
+  <a class="brand" href="#aventura"><img src="assets/images/logo.svg" alt="" width="48" height="48"><span>Explora Perú<small>Viaja a tu manera</small></span></a>
+  <nav aria-label="Experiencias">
+    <a href="#aventura" data-page="aventura">Aventura</a>
+    <a href="#familia" data-page="familia">Familia</a>
+    <a href="#accesible" data-page="accesible">Viaje accesible</a>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1">
+<section id="aventura" class="page">
+  <div class="hero"><div><p class="eyebrow">EXPERIENCIAS DE AVENTURA</p><h1>Descubre tu próximo destino</h1><p>Explora paisajes del Perú según tus intereses y el nivel de dificultad que prefieras.</p></div><img src="assets/images/montana.svg" alt="Ilustración de montañas andinas y un sendero"></div>
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <h2>Explorar destinos</h2>
+        <div class="fields"><label>Buscar destino o región<input id="buscar" type="search" placeholder="Ej. Áncash"></label><label>Tipo de actividad<select id="tipo"><option value="">Todas</option><option>Naturaleza</option><option>Cultura</option></select></label><label>Dificultad<select id="dificultad"><option value="">Todas</option><option>Baja</option><option>Media</option><option>Alta</option></select></label></div>
+        <p id="resultados" class="muted" role="status"></p>
+      </div>
+      <div class="cards" id="destinos">
+        <article class="card" data-name="Ruta de montaña Áncash" data-type="Naturaleza" data-level="Alta"><img src="assets/images/montana.svg" alt="Paisaje de montaña"><div class="card-body"><span class="tag">Dificultad alta</span><h3>Ruta de montaña</h3><p>Áncash · Naturaleza</p><p>Requiere preparación física.</p><details><summary>Ver detalles</summary><p>Sendero ilustrativo. Consulta las condiciones reales antes de viajar.</p></details><button class="secondary guardar" data-destino="Ruta de montaña">Guardar destino</button></div></article>
+        <article class="card" data-name="Paseo por la selva San Martín" data-type="Naturaleza" data-level="Media"><img src="assets/images/selva.svg" alt="Bosque tropical y río"><div class="card-body"><span class="tag">Dificultad media</span><h3>Paseo por la selva</h3><p>San Martín · Naturaleza</p><p>Caminata guiada de ejemplo.</p><details><summary>Ver detalles</summary><p>Consulta duración y condiciones con el proveedor.</p></details><button class="secondary guardar" data-destino="Paseo por la selva">Guardar destino</button></div></article>
+        <article class="card" data-name="Recorrido cultural Cusco" data-type="Cultura" data-level="Baja"><img src="assets/images/cultura.svg" alt="Ilustración de una plaza y arquitectura andina"><div class="card-body"><span class="tag">Dificultad baja</span><h3>Recorrido cultural</h3><p>Cusco · Cultura</p><p>Visita tranquila de ejemplo.</p><details><summary>Ver detalles</summary><p>Consulta accesibilidad y horarios antes de salir.</p></details><button class="secondary guardar" data-destino="Recorrido cultural">Guardar destino</button></div></article>
+      </div>
+    </div>
+    <aside>
+      <div class="panel feature"><span class="tag">Simulación de IA</span><h2>Para ti</h2><p>Elige tus intereses para recibir una sugerencia local. Tú decides si aplicarla.</p><label>Mis intereses<select id="interes"><option>Naturaleza</option><option>Cultura</option></select></label><label>Nivel preferido<select id="nivel"><option>Baja</option><option>Media</option><option>Alta</option></select></label><button id="recomendar">Sugerir destino</button><p id="sugerencia" role="status"></p><button id="aplicar" class="secondary" hidden>Aplicar sugerencia</button><button id="descartar" class="text-button" hidden>Descartar</button></div>
+      <div class="panel"><h2>Mi itinerario</h2><p id="guardado" role="status">Todavía no has guardado un destino.</p><button id="quitar" class="text-button" disabled>Quitar destino</button><button id="descargar" class="secondary" disabled>Descargar mapa e itinerario</button><p class="muted">Descarga una ficha con ruta esquemática para consultar sin conexión.</p><p id="estadoDescarga" role="status"></p></div>
+    </aside>
+  </div>
+</section>
+<section id="familia" class="page" hidden>
+  <div class="hero"><div><p class="eyebrow">VIAJES EN FAMILIA</p><h1>Planifica momentos juntos</h1><p>Organiza un viaje considerando el presupuesto y las edades de tus hijos.</p></div><img src="assets/images/cultura.svg" alt="Plaza andina ilustrada"></div>
+  <div class="layout">
+    <div>
+      <div class="panel"><h2>Datos del viaje</h2><div class="fields"><label>Destino<select id="destinoFamilia"><option>Cusco</option><option>Lima</option><option>Áncash</option></select></label><label>Adultos<input id="adultos" type="number" min="1" max="20" value="2"></label><label>Niños<input id="ninos" type="number" min="1" max="20" value="2"></label><label>Edad del menor<input id="edad" type="number" min="0" max="17" value="6"></label></div><p class="muted">Se considera la edad del menor para prevenir incompatibilidades.</p></div>
+      <div class="panel"><h2>Actividades familiares</h2><label>Buscar actividad<input id="buscarFamilia" type="search" placeholder="Ej. visita cultural"></label><div id="actividades">
+        <article class="activity" data-age="5" data-cost="200" data-name="Visita cultural"><div><h3>Visita cultural</h3><p>Desde 5 años · S/ 200 por grupo</p><p class="eligibility"></p><details><summary>Ver detalles</summary><p>Recorrido cultural ilustrativo con acompañamiento.</p></details></div><button class="add secondary">Agregar</button></article>
+        <article class="activity" data-age="0" data-cost="80" data-name="Paseo por la plaza"><div><h3>Paseo por la plaza</h3><p>Todas las edades · S/ 80 por grupo</p><p class="eligibility"></p><details><summary>Ver detalles</summary><p>Paseo tranquilo con tiempo para descansar.</p></details></div><button class="add secondary">Agregar</button></article>
+        <article class="activity" data-age="12" data-cost="180" data-name="Ruta de senderismo"><div><h3>Ruta de senderismo</h3><p>Desde 12 años · S/ 180 por grupo</p><p class="eligibility"></p><details><summary>Ver detalles</summary><p>Actividad de ejemplo con restricción de edad.</p></details></div><button class="add secondary">Agregar</button></article>
+      </div></div>
+      <div class="panel feature"><span class="tag">Simulación de IA</span><h2>Ideas para tu itinerario</h2><p>Recibe una sugerencia según la edad y el presupuesto disponible.</p><button id="sugerirPlan">Sugerir itinerario</button><p id="ideaPlan" role="status"></p><button id="aceptarPlan" class="secondary" hidden>Agregar sugerencia</button><button id="rechazarPlan" class="text-button" hidden>Descartar</button></div>
+    </div>
+    <aside><div class="panel"><h2>Presupuesto estimado</h2><label>Presupuesto máximo (S/)<input id="presupuesto" type="number" min="0" value="1500"></label><label>Transporte (S/)<input id="transporte" type="number" min="0" value="400"></label><label>Alojamiento (S/)<input id="alojamiento" type="number" min="0" value="450"></label><label>Alimentación (S/)<input id="alimentacion" type="number" min="0" value="250"></label><div class="total"><span>Actividades</span><strong id="costoActividades">S/ 0</strong></div><div class="total"><span>Total</span><strong id="total">S/ 1100</strong></div><p id="saldo" role="status"></p></div><div class="panel"><h2>Mi itinerario</h2><ul id="itinerario"></ul><p id="estadoPlan" role="status"></p><button id="guardarPlan">Guardar viaje</button></div></aside>
+  </div>
+</section>
+<section id="accesible" class="page" hidden>
+  <div class="hero"><div><p class="eyebrow">VIAJES A TU RITMO</p><h1>¿A dónde desea viajar?</h1><p>Encuentre información clara y elija cómo interactuar con la aplicación.</p></div><img src="assets/images/plaza.svg" alt="Ilustración de un parque con un camino amplio"></div>
+  <div class="layout">
+    <div>
+      <div class="panel"><h2>Buscar destinos</h2><label>Nombre o ubicación<input id="buscarAccesible" type="search" placeholder="Ej. Lima"></label><button id="voz" class="secondary">Buscar por voz (simulación)</button><div id="vozPanel" hidden><p>Esta demostración no usa el micrófono. Elija una frase de ejemplo y revísela.</p><label>Frase de ejemplo<select id="frase"><option>Lima</option><option>Cusco</option></select></label><button id="usarVoz">Usar búsqueda</button><button id="cancelarVoz" class="secondary">Cancelar</button></div><p id="estadoVoz" role="status"></p></div>
+      <div id="servicios" class="cards accessible-cards">
+        <article class="card" data-name="Paseo cultural Lima"><img src="assets/images/plaza.svg" alt="Parque y camino amplio"><div class="card-body"><span class="tag">Dificultad baja</span><h3>Paseo cultural en Lima</h3><p>Proveedor de demostración · 4.8/5 (ficticio)</p><details><summary>Ver condiciones</summary><p>Servicio de ejemplo: recorrido tranquilo, zonas de descanso. Confirme condiciones reales con el proveedor.</p></details><details><summary>Leer opiniones</summary><p>Reseña ficticia: «El recorrido fue tranquilo y fácil de seguir».</p></details><button class="secondary elegir" data-servicio="Paseo cultural en Lima">Seleccionar servicio</button></div></article>
+        <article class="card" data-name="Visita cultural Cusco"><img src="assets/images/cultura.svg" alt="Plaza andina"><div class="card-body"><span class="tag">Dificultad baja</span><h3>Visita cultural en Cusco</h3><p>Proveedor de demostración · 4.6/5 (ficticio)</p><details><summary>Ver condiciones</summary><p>Actividad ilustrativa. Consulte acceso y descansos con el proveedor.</p></details><details><summary>Leer opiniones</summary><p>Reseña ficticia: «La información fue clara».</p></details><button class="secondary elegir" data-servicio="Visita cultural en Cusco">Seleccionar servicio</button></div></article>
+      </div><p id="estadoServicio" role="status"></p>
+    </div>
+    <aside><div class="panel"><h2>Accesibilidad</h2><p>Ajuste el tamaño de texto y el contraste.</p><div class="button-row"><button id="menos" class="secondary" aria-label="Reducir tamaño de texto">A−</button><button id="mas" class="secondary" aria-label="Aumentar tamaño de texto">A+</button></div><button id="contraste" class="secondary" aria-pressed="false">Alto contraste</button><p id="estadoAccesibilidad" role="status"></p></div><div class="panel"><h2>¿Necesita ayuda?</h2><p>Busque un destino, revise las condiciones y confirme su selección. No se realiza ningún cobro.</p><button id="limpiarBusqueda" class="secondary">Limpiar búsqueda</button></div></aside>
+  </div>
+</section>
+</main>
+<dialog id="confirmacion"><form method="dialog"><h2 id="tituloDialogo">Confirmar selección</h2><p id="textoDialogo"></p><div class="button-row"><button value="cancelar" class="secondary">Cancelar</button><button value="confirmar">Confirmar</button></div></form></dialog>
+<footer>Explora Perú · Prototipo de práctica · Información, precios y rutas ilustrativos.</footer>
+</body>
+</html>
